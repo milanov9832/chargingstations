@@ -1,32 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Charging Finder</title>
+  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-    <h1>EV Charging Station Finder</h1>
-    <label>
-        Minimum power (kW):
-    </label>
-    <input id="minPower" type="number" value="50">
-    <label>
-        Sort by:
+  <main class="container">
+    <header class="page-header">
+      <img class="logo" src="Images/logo.png" alt="">
+      <h1 class="title">EV Charging Station Finder</h1>
+    </header>
+
+    <div class="controls">
+      <label class="control">
+        Minimum power (kW)
+        <input id="minPower" type="number" value="0">
+      </label>
+
+      <label class="control">
+        Sort by
         <select id="sortBy">
-            <option value="distance">Distance</option>
-            <option value="power">Power</option>
-            <option value="name">Name</option>
+          <option value="distance">Distance</option>
+          <option value="power">Power</option>
+          <option value="name">Name</option>
         </select>
-    </label>
-    <table border="1" cellpadding="6">
+      </label>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="chargers">
         <thead>
-            <tr>
-                <th>Name</th>
-                <th>Power (kW)</th>
-                <th>Distance (km)</th>
-            </tr>
+          <tr>
+            <th>Name</th>
+            <th>Power (kW)</th>
+            <th>Distance (km)</th>
+          </tr>
         </thead>
         <tbody id="list"></tbody>
-    </table>
-    <script src="config.js"></script>
-    <script src="app.js"></script>
-</body>
+      </table>
+    </div>
+  </main>
 
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

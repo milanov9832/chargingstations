@@ -62,7 +62,7 @@ function showChargers() {
 }
 
 async function loadChargers() {
-    const url = `https://api.openchargemap.io/v3/poi/?output=json&latitude=${userPosition.latitude}&longitude=${userPosition.longitude}&distance=5&distanceunit=KM&maxresults=10&key=${OCM_KEY}`;
+    const url = `https://api.openchargemap.io/v3/poi/?output=json&latitude=${userPosition.latitude}&longitude=${userPosition.longitude}&distance=20&distanceunit=KM&maxresults=50&key=${OCM_KEY}`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -89,6 +89,7 @@ async function loadChargers() {
 function onLocation(position) {
     userPosition = position.coords;
     loadChargers();
+    console.log("Accurate to about", position.coords.accuracy, "metres");
 }
 
 function onLocationError(error) {
@@ -107,4 +108,8 @@ sortSelect.addEventListener("change", () => {
   }
 });
 
-navigator.geolocation.getCurrentPosition(onLocation, onLocationError);
+navigator.geolocation.getCurrentPosition(onLocation, onLocationError, {
+  enableHighAccuracy: true,
+  timeout: 10000,
+  maximumAge: 0,
+});
